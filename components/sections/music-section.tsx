@@ -10,6 +10,7 @@ import {
 } from "@/data/links";
 import { artistLiveEvents, type ArtistLiveEvent } from "@/data/live-events";
 import { groupArtistEvents } from "@/lib/artist-events";
+import { mergeArtistEvents, type ArtistConnectData } from "@/lib/artist-connect-data";
 import { driftGlassRelease, releaseTimeline } from "@/data/music";
 import { mondeSoniqAnniversary, mondeSoniqEvents } from "@/data/monde-soniq";
 
@@ -96,8 +97,9 @@ function LiveEventCard({ event }: { event: ArtistLiveEvent }) {
   );
 }
 
-export function MusicSection({ nowIso }: { nowIso: string }) {
-  const { upcoming, past } = groupArtistEvents(artistLiveEvents, new Date(nowIso));
+export function MusicSection({ nowIso, synced }: { nowIso: string; synced: ArtistConnectData }) {
+  const events = mergeArtistEvents(artistLiveEvents, synced.events);
+  const { upcoming, past } = groupArtistEvents(events, new Date(nowIso));
   const anniversaryUpcoming = upcoming.some(
     (event) => event.id === "monde-soniq-one-year-2026",
   );
@@ -160,8 +162,8 @@ export function MusicSection({ nowIso }: { nowIso: string }) {
               <p className="section-label">KRiX / Live</p>
               <h2 id="music-live-archive-title">Shows &amp; appearances</h2>
             </div>
-            <p>Upcoming dates and previous Sydney performances, with original
-              event artwork and promoter links.</p>
+            <p>Upcoming dates and previous performances, with curated event artwork
+              and original listings. Resident Advisor events are included when available.</p>
           </div>
 
           <section className="music-live-archive__group" aria-labelledby="music-upcoming-events">
@@ -177,7 +179,7 @@ export function MusicSection({ nowIso }: { nowIso: string }) {
               </div>
             ) : (
               <div className="music-live-archive__empty">
-                <p>No newly announced dates yet. Follow KRiX on Resident Advisor for event updates.</p>
+                <p>No new dates are announced here yet. Follow KRiX on Resident Advisor for event updates.</p>
                 <ButtonLink href="https://ra.co/dj/krix" external variant="secondary">
                   Resident Advisor profile
                 </ButtonLink>
@@ -313,6 +315,36 @@ export function MusicSection({ nowIso }: { nowIso: string }) {
           </div>
         </Reveal>
       </section>
+
+      {synced.tracks.length > 0 ? (
+        <section className="music-public-uploads" aria-labelledby="music-public-uploads-title">
+          <Reveal className="site-container">
+            <div className="directory-heading">
+              <div>
+                <p className="section-label">SoundCloud / KRiX</p>
+                <h2 id="music-public-uploads-title">Latest uploads</h2>
+              </div>
+              <p>Public tracks and recordings from the official KRiX SoundCloud profile.</p>
+            </div>
+            <div className="music-services">
+              {synced.tracks.map((track) => (
+                <a className="music-service" href={track.url} key={track.url}
+                  rel="noopener noreferrer" target="_blank">
+                  <LinkIcon name="soundcloud" />
+                  <span>{track.title}</span>
+                  <ArrowUpRightIcon />
+                  <ExternalLabel />
+                </a>
+              ))}
+            </div>
+            <div className="music-public-uploads__footer">
+              <ButtonLink href="https://soundcloud.com/krix17" external variant="secondary">
+                Explore KRiX on SoundCloud
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </section>
+      ) : null}
 
       <section className="selected-tracks">
         <Reveal className="site-container">
