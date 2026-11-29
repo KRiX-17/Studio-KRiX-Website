@@ -170,15 +170,15 @@ export const mondeSoniqAnniversary = {
 export const mondeSoniqUpdates = [
   {
     id: "monde-soniq-one-year-2026",
-    status: "Next up",
+    status: "Past event",
     date: "2026-11-20",
     dateLabel: "20 November 2026",
     title: "Monde Soniq: One Year",
     venue: "The Abercrombie",
     description:
       "Six hours and six B2B pairings spanning techno, breaks, bass, UK rave, jungle and beyond. 10 pm – 4 am in Chippendale.",
-    sourceUrl: "https://events.humanitix.com/monde-soniq",
-    sourceLabel: "View event and tickets",
+    sourceUrl: "https://ra.co/events/2569336",
+    sourceLabel: "View event on Resident Advisor",
   },
   {
     id: "deverence-friends-july-2026",
@@ -203,7 +203,7 @@ export const mondeSoniqUpdates = [
       "A Chinese Laundry takeover sharing the venue with Miss Sunshine & Friends, spanning diverse underground club sounds.",
     sourceUrl:
       "https://www.moshtix.com.au/v2/event/chinese-laundry-monde-soniq-takeover-miss-sunshine-and-friends/200856",
-    sourceLabel: "View event and tickets",
+    sourceLabel: "View event listing",
   },
 ] as const;
 

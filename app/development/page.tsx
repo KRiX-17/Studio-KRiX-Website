@@ -131,6 +131,27 @@ export default function DevelopmentPage() {
           </Link>
         </div>
 
+        <article className={styles.djTeaser} id="dj-software" aria-labelledby="dj-software-title">
+          <div className={styles.cardTop}>
+            <span>In development / Music technology</span>
+            <strong>STUDIO KRiX</strong>
+          </div>
+          <div className={styles.djTeaserBody}>
+            <div>
+              <p className={styles.djTeaserSignal}>SIGNAL / 01</p>
+              <h3 id="dj-software-title">Something for the booth.</h3>
+              <p>A new software project for DJs, built from experience behind the decks.
+                Details are staying backstage for now.</p>
+              <span>More when it&apos;s ready.</span>
+            </div>
+            <div className={styles.djTeaserGraphic} aria-hidden="true">
+              {Array.from({ length: 24 }, (_, index) => (
+                <i key={index} style={{ height: `${22 + ((index * 37 + 11) % 78)}%` }} />
+              ))}
+            </div>
+          </div>
+        </article>
+
         <div className={styles.secondaryHeading}>
           <p>Systems, experiments &amp; infrastructure</p>
           <h2>Work beyond the product cards.</h2>

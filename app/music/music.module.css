@@ -309,3 +309,18 @@
     transition: none;
   }
 }
+
+/* Public uploads from SoundCloud; standard platform cards and spacing. */
+.page :global(.music-public-uploads) {
+  padding: clamp(3rem, 6vw, 6rem) 0;
+  border-top: 1px solid rgba(245,242,237,.12);
+}
+.page :global(.music-public-uploads__footer) {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+.page :global(.music-public-uploads .music-service > span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

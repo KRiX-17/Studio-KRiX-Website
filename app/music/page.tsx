@@ -3,6 +3,7 @@ import { MusicSection } from "@/components/sections/music-section";
 import { PageIntro } from "@/components/page-intro";
 import { createMetadata } from "@/lib/metadata";
 import { currentInstant } from "@/lib/artist-events";
+import { getArtistConnectData } from "@/lib/artist-connect";
 import styles from "./music.module.css";
 
 const title = "Music by KRiX | Studio KRiX";
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MusicPage() {
+export default async function MusicPage() {
+  const synced = await getArtistConnectData();
   return (
     <div className={styles.page}>
       <div className={styles.glow} aria-hidden="true" />
@@ -39,7 +41,7 @@ export default function MusicPage() {
         index="KRiX / Studio KRiX"
         title="Music by KRiX"
       />
-      <MusicSection nowIso={currentInstant().toISOString()} />
+      <MusicSection nowIso={currentInstant().toISOString()} synced={synced} />
     </div>
   );
 }
