@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { driftGlassRelease } from "@/data/music";
-import { mondeSoniqUpdates } from "@/data/monde-soniq";
+import { currentInstant } from "@/lib/artist-events";
 import { createMetadata } from "@/lib/metadata";
 import styles from "./now.module.css";
 
@@ -15,14 +15,9 @@ export const metadata: Metadata = createMetadata({
 });
 
 export default function NowPage() {
-  const now = Date.now();
+  const now = currentInstant().getTime();
   const driftGlassReleased =
     now >= new Date(driftGlassRelease.releaseAt).getTime();
-  const nextMondeSoniq =
-    mondeSoniqUpdates.find(
-      (item) => new Date(item.date + "T23:59:59+10:00").getTime() >= now,
-    ) ?? mondeSoniqUpdates.at(-1);
-
   const items = [
     {
       index: "01",
@@ -55,14 +50,18 @@ export default function NowPage() {
     {
       index: "04",
       discipline: "Collaboration",
-      title: nextMondeSoniq
-        ? `Monde Soniq · ${nextMondeSoniq.dateLabel}`
-        : "Monde Soniq is active.",
-      body: nextMondeSoniq
-        ? `${nextMondeSoniq.title} at ${nextMondeSoniq.venue}. The Studio KRiX case study tracks the practical infrastructure around the collaboration.`
-        : "Studio KRiX continues to support Monde Soniq behind the scenes across practical, digital and creative infrastructure.",
+      title: "Monde Soniq: one year celebrated.",
+      body: "The 20 November anniversary at The Abercrombie is complete. The next event is yet to be announced; Studio KRiX continues to support the collaboration behind the scenes.",
       href: "/mondesoniq",
       link: "Explore Monde Soniq",
+    },
+    {
+      index: "05",
+      discipline: "Development",
+      title: "Something for the booth.",
+      body: "A new software project for DJs is taking shape at Studio KRiX. More when it is ready.",
+      href: "/development#dj-software",
+      link: "Explore development",
     },
   ] as const;
 

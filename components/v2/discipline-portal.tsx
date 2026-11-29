@@ -8,8 +8,8 @@ export function DisciplinePortal() {
   const worlds = [
     {
       index: "01",
-      eyebrow: `One year · ${mondeSoniqAnniversary.dateLabel} · ${mondeSoniqAnniversary.venue}`,
-      status: "Next event",
+      eyebrow: `One year celebrated · ${mondeSoniqAnniversary.dateLabel}`,
+      status: "Awaiting next event",
       title: "Monde Soniq",
       href: "/mondesoniq",
       className: styles.mondeSoniq,

@@ -207,12 +207,14 @@ export default function MondeSoniqPage() {
       >
         <div className="site-container monde-anniversary__panel">
           <div className="monde-anniversary__content">
-            <p className="section-label">Next event · First anniversary</p>
+            <p className="section-label">Past event · First anniversary</p>
             <h2 id="monde-anniversary-title">
               One year in.
               <span> Back to back, all night.</span>
             </h2>
             <p>{mondeSoniqAnniversary.description}</p>
+            <p>Thank you to everyone who joined us at The Abercrombie on 20 November.
+              The anniversary is now complete. Follow Monde Soniq for the next event announcement.</p>
             <dl className="monde-anniversary__details">
               <div>
                 <dt>When</dt>
@@ -232,8 +234,8 @@ export default function MondeSoniqPage() {
               </div>
             </dl>
             <div className="monde-anniversary__actions">
-              <ButtonLink href={mondeSoniqAnniversary.ticketUrl} external>
-                Get tickets on Humanitix
+              <ButtonLink href={mondeSoniqLinks.instagram} external>
+                Follow for the next event
               </ButtonLink>
               <ButtonLink href="#monde-anniversary-lineup" variant="secondary">
                 Explore the lineup
@@ -523,11 +525,11 @@ export default function MondeSoniqPage() {
           <div className="directory-heading">
             <div>
               <p className="section-label">Latest activity</p>
-              <h2 id="monde-latest-title">Recent and next up</h2>
+              <h2 id="monde-latest-title">Recent events</h2>
             </div>
             <p>
-              Monde Soniq’s upcoming anniversary celebration and highlights
-              from the events that brought us here.
+              Highlights from the events that brought us here. No new date is
+              announced yet.
             </p>
           </div>
           <div className="monde-related__grid">
